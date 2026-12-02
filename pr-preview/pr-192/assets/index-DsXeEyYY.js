@@ -40376,7 +40376,7 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
       </p>
       <p>&copy; 2020-2021 OMICRON electronics GmbH</p>
       <h3>Help</h3>
-    </div>`}async function WN(e){let t=await(await fetch(`/manifest.json`)).json();if(e.length===0)return{path:e,header:UN(t.version),entries:[`Home`]};let n=e[e.length-1].replace(/ /g,`-`),r=await(await fetch(`md/${n}.md`)).text(),i=r.replace(RegExp(`\\[${VN}\\]\\(${BN.source}\\)`,`g`),`<a style="cursor: help; color: var(--mdc-theme-primary)"  href="https://github.com/com-pas/compas-open-scd/wiki/$2" target="_blank" >$1</a>`);return{path:e,header:I`<div style="padding: 8px;">
+    </div>`}async function WN(e){let t=await(await fetch(`manifest.json`)).json();if(e.length===0)return{path:e,header:UN(t.version),entries:[`Home`]};let n=e[e.length-1].replace(/ /g,`-`),r=await(await fetch(`md/${n}.md`)).text(),i=r.replace(RegExp(`\\[${VN}\\]\\(${BN.source}\\)`,`g`),`<a style="cursor: help; color: var(--mdc-theme-primary)"  href="https://github.com/com-pas/compas-open-scd/wiki/$2" target="_blank" >$1</a>`);return{path:e,header:I`<div style="padding: 8px;">
     ${n===`Home`?UN(t.version):I``}
     ${wa(zN(i))}
   </div>`,entries:Array.from(r.matchAll(RegExp(`\\(${BN.source}\\)`,`g`))).map(([e,t])=>t.replace(HN,` `))}}function GN(){return[{title:`Help`,content:[I`<finder-list
