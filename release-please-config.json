@@ -156,7 +156,7 @@
   "extra-files": [
     {
       "type": "json",
-      "path": "packages/distribution/manifest.json",
+      "path": "packages/distribution/public/manifest.json",
       "jsonpath": "$.version"
     }
   ]

@@ -48,7 +48,7 @@ function aboutBox(version: string) {
 }
 
 async function getLinkedPages(path: string[]): Promise<Directory> {
-  const edition = await (await fetch('/manifest.json')).json();
+  const edition = await (await fetch('manifest.json')).json();
   if (path.length === 0) {
     return { path, header: aboutBox(edition.version), entries: ['Home'] };
   }
