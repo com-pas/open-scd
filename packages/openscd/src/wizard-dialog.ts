@@ -333,7 +333,7 @@ export class WizardDialog extends LitElement {
       <div id="wizard-content">
         ${this.code && page.element
           ? html`<ace-editor
-              base-path="/ace"
+              base-path="ace"
               wrap
               soft-tabs
               style="width: 80vw; height: calc(100vh - 240px);"
