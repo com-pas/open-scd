@@ -3,6 +3,7 @@ import {
   html,
   LitElement,
   property,
+  PropertyValues,
   state,
   TemplateResult,
   query,
@@ -128,6 +129,23 @@ export class OscdLayout extends LitElement {
   @query('#pluginList') pluginList!: List;
   @query('#pluginAdd') pluginDownloadUI!: OscdCustomPluginDialog;
 
+  protected update(changedProperties: PropertyValues): void {
+    if (
+      changedProperties.has('plugins') ||
+      changedProperties.has('doc') ||
+      changedProperties.has('activeEditor')
+    ) {
+      const availableEditors = this.calcActiveEditors();
+      this.activeEditor =
+        availableEditors.find(
+          editor =>
+            editor.name === this.activeEditor?.name &&
+            editor.src === this.activeEditor?.src
+        ) ?? availableEditors[0];
+    }
+
+    super.update(changedProperties);
+  }
 
   render(): TemplateResult {
     return html`
