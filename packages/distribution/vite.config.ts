@@ -10,6 +10,7 @@ export default defineConfig({
         { src: '../external-plugins/*', dest: 'external-plugins' },
         // Copy the markdown files for the help menu
         { src: '../openscd/md/*', dest: 'md' },
+        { src: 'sw.js', dest: '.' },
       ],
     }),
   ],
