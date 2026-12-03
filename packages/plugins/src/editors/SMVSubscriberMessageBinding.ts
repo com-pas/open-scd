@@ -51,24 +51,26 @@ export default class SMVSubscriberMessageBindingPlugin extends LitElement {
 
   render(): TemplateResult {
     return html`<div>
-      <mwc-formfield label="${get('subscription.smv.view.publisherView')}">
-        <mwc-radio
-          id="smvPublisherView"
-          name="view"
-          value="smv"
-          @click=${() =>
-            this.listDiv.dispatchEvent(newViewEvent(View.PUBLISHER))}
-        ></mwc-radio>
-      </mwc-formfield>
-      <mwc-formfield label="${get('subscription.smv.view.subscriberView')}">
-        <mwc-radio
-          id="smvSubscriberView"
-          name="view"
-          value="ied"
-          @click=${() =>
-            this.listDiv.dispatchEvent(newViewEvent(View.SUBSCRIBER))}
-        ></mwc-radio>
-      </mwc-formfield>
+      <div class="view">
+        <mwc-formfield label="${get('subscription.smv.view.publisherView')}">
+          <mwc-radio
+            id="smvPublisherView"
+            name="view"
+            value="smv"
+            @click=${() =>
+              this.listDiv.dispatchEvent(newViewEvent(View.PUBLISHER))}
+          ></mwc-radio>
+        </mwc-formfield>
+        <mwc-formfield label="${get('subscription.smv.view.subscriberView')}">
+          <mwc-radio
+            id="smvSubscriberView"
+            name="view"
+            value="ied"
+            @click=${() =>
+              this.listDiv.dispatchEvent(newViewEvent(View.SUBSCRIBER))}
+          ></mwc-radio>
+        </mwc-formfield>
+      </div>
       <div class="container">
         ${view == View.PUBLISHER
           ? html`<smv-list
@@ -93,20 +95,35 @@ export default class SMVSubscriberMessageBindingPlugin extends LitElement {
 
   static styles = css`
     :host {
-      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    :host > div {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .view {
+      display: flex;
+      flex: none;
     }
 
     .container {
       display: flex;
+      flex: 1;
+      min-height: 0;
       padding: 8px 6px 16px;
-      height: 86vh;
     }
 
     .row {
       flex: 50%;
       margin: 0px 6px 0px;
       min-width: 300px;
-      height: 100%;
+      min-height: 0;
       overflow-y: scroll;
     }
   `;

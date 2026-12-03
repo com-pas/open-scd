@@ -29,7 +29,7 @@ The release process is automated using GitHub Actions and the `release-please` w
 
 ## Versioning Strategy
 
-- The version in the root `package.json` represents the official release version of the distribution. This version is also reflected in `packages/distribution/manifest.json`.
+- The version in the root `package.json` represents the official release version of the distribution. This version is also reflected in `packages/distribution/public/manifest.json`.
 - The version in `packages/core/package.json` is used to publish the `core` package to the NPM registry.
 - The version in `packages/openscd/package.json` is used to manage the versioning of the `openscd` package.
 - These versions are updated automatically by the `release-please` action during the release process. Version numbers are updated automatically based on conventional commits.
