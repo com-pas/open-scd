@@ -1,8 +1,8 @@
 {
-  "packages/openscd": "0.36.2",
+  "packages/openscd": "0.37.0",
   "packages/core": "0.3.0",
   "packages/forms": "0.0.5",
   "packages/xml": "0.0.6",
-  "packages/plugins": "0.2.0",
+  "packages/plugins": "0.2.1",
   ".": "0.45.13"
 }

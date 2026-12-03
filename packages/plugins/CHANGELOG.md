@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.1](https://github.com/com-pas/open-scd/compare/plugins@v0.2.0...plugins@v0.2.1) (2026-12-03)
+
+
+### 🐞 Bug Fixes
+
+* **distribution:** include the help manifest in the production build ([e144847](https://github.com/com-pas/open-scd/commit/e144847a52e6e2876ae9f07ff723f3e0dd1cc6e9))
+* **plugins:** keep cleanup headings on one line ([600036d](https://github.com/com-pas/open-scd/commit/600036de32390aea5ab71f678773ea088a175142))
+* **plugins:** keep message-binding radios on one row ([2a28738](https://github.com/com-pas/open-scd/commit/2a28738eab6970b9573078cdad05bccae5f05013))
+* **plugins:** stop sizing plugin layouts with the viewport ([10a2132](https://github.com/com-pas/open-scd/commit/10a2132a7effc3b8859ad8a3ffb0c940c6ea225d))
+* **plugins:** stop sizing plugin layouts with the viewport ([d5d71a7](https://github.com/com-pas/open-scd/commit/d5d71a7d6a20960e1e8ac5384e48d0a11b3bba05))
+
 ## [0.2.0](https://github.com/com-pas/open-scd/compare/plugins@v0.1.3...plugins@v0.2.0) (2026-09-17)
 
 

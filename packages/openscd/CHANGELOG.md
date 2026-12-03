@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.37.0](https://github.com/com-pas/open-scd/compare/open-scd@v0.36.2...open-scd@v0.37.0) (2026-12-03)
+
+
+### ✨ Features
+
+* **plugins:** provide docVersion to plugins ([#184](https://github.com/com-pas/open-scd/issues/184)) ([a84b1ff](https://github.com/com-pas/open-scd/commit/a84b1ffd1eb7ee436c3039d5e54d099a75b51ebb))
+
+
+### 🐞 Bug Fixes
+
+* **distribution:** serve the PR preview from its Pages path ([0042d9c](https://github.com/com-pas/open-scd/commit/0042d9c1a2f3cfb363af17e937a017a54f6dd771))
+* **layout:** enhance update method to recalculate active editor on property changes ([2312f69](https://github.com/com-pas/open-scd/commit/2312f692fab9ebdf9583587fd9d624ed91aa4f04))
+* **plugins:** stop sizing plugin layouts with the viewport ([10a2132](https://github.com/com-pas/open-scd/commit/10a2132a7effc3b8859ad8a3ffb0c940c6ea225d))
+
 ## [0.36.2](https://github.com/com-pas/open-scd/compare/open-scd@v0.36.1...open-scd@v0.36.2) (2026-10-23)
 
 
