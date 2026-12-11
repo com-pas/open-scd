@@ -206,6 +206,38 @@ describe('OscdLayout customer logo', () => {
   const appBar = (element: OscdLayout) =>
     element.shadowRoot!.querySelector<HTMLElement>('header.app-bar')!;
 
+  /** Short names sit on the header center. Longer names slide until they meet
+   * the logo or the actions, and only then ellipsize across that gap. */
+  function expectTitlePlacement(header: HTMLElement, title: HTMLElement): void {
+    const headerRect = header.getBoundingClientRect();
+    const titleRect = title.getBoundingClientRect();
+    const start = header
+      .querySelector('.app-bar-start')!
+      .getBoundingClientRect();
+    const end = header.querySelector('.app-bar-end')!.getBoundingClientRect();
+    expect(titleRect.width).to.be.greaterThan(0);
+    expect(titleRect.left).to.be.at.least(start.right - 1);
+    expect(titleRect.right).to.be.at.most(end.left + 1);
+
+    const gap = end.left - start.right;
+    if (title.scrollWidth > gap + 1) {
+      expect(title.scrollWidth).to.be.greaterThan(title.clientWidth + 1);
+      expect(titleRect.left).to.be.closeTo(start.right, 1);
+      expect(titleRect.right).to.be.closeTo(end.left, 1);
+      return;
+    }
+
+    expect(title.scrollWidth).to.be.at.most(title.clientWidth + 1);
+    const expectedLeft = Math.min(
+      Math.max(
+        start.right,
+        headerRect.left + (headerRect.width - titleRect.width) / 2
+      ),
+      end.left - titleRect.width
+    );
+    expect(titleRect.left).to.be.closeTo(expectedLeft, 1);
+  }
+
   it('keeps the default header without a logo', async () => {
     const element = await renderLayout({});
     await nextFrame();
@@ -255,7 +287,59 @@ describe('OscdLayout customer logo', () => {
     expect(logo(element)).to.exist;
   });
 
-  it('keeps a long title centered in the header after resizing and reconnecting', async () => {
+  it('centers a short document name and slides a longer one before ellipsis', async () => {
+    const element = await renderLayout({ logo: { src: logoPath } });
+    await waitUntil(() => logo(element)?.naturalWidth);
+    const header = appBar(element);
+    const title = element.shadowRoot!.querySelector<HTMLElement>('#title')!;
+    header.style.width = '1280px';
+
+    element.docName = 'Station';
+    await element.updateComplete;
+    await nextFrame();
+    const headerRect = header.getBoundingClientRect();
+    const shortRect = title.getBoundingClientRect();
+    expect((shortRect.left + shortRect.right) / 2).to.be.closeTo(
+      (headerRect.left + headerRect.right) / 2,
+      1
+    );
+    expectTitlePlacement(header, title);
+
+    const probe = 'A_very_long_substation_document_name_'.repeat(5);
+    element.docName = probe;
+    await element.updateComplete;
+    await nextFrame();
+    const start = header
+      .querySelector('.app-bar-start')!
+      .getBoundingClientRect();
+    const end = header.querySelector('.app-bar-end')!.getBoundingClientRect();
+    const gap = end.left - start.right;
+    const symmetric =
+      headerRect.width - 2 * Math.max(start.width, end.width);
+    expect(title.scrollWidth).to.be.greaterThan(gap);
+    const count = Math.round(
+      ((Math.max(symmetric, 0) + gap) / 2) / (title.scrollWidth / probe.length)
+    );
+    element.docName = probe.slice(0, Math.max(1, count));
+    await element.updateComplete;
+    await nextFrame();
+    const placedHeader = header.getBoundingClientRect();
+    const mediumRect = title.getBoundingClientRect();
+    const centeredLeft =
+      placedHeader.left + (placedHeader.width - mediumRect.width) / 2;
+    const overlapsStart = centeredLeft < start.right - 1;
+    const overlapsEnd = centeredLeft + mediumRect.width > end.left + 1;
+    expect(overlapsStart || overlapsEnd).to.equal(true);
+    expect(overlapsStart && overlapsEnd).to.equal(false);
+    expectTitlePlacement(header, title);
+
+    element.docName = probe;
+    await element.updateComplete;
+    await nextFrame();
+    expectTitlePlacement(header, title);
+  });
+
+  it('keeps a long title inside the gap after resizing and reconnecting', async () => {
     const element = await renderLayout({ logo: { src: logoPath } });
     element.docName = 'A_very_long_substation_document_name_'.repeat(5);
     await waitUntil(() => logo(element)?.naturalWidth);
@@ -272,18 +356,13 @@ describe('OscdLayout customer logo', () => {
         const titleRect = title.getBoundingClientRect();
         return (
           titleRect.width > 0 &&
-          titleRect.left >= logo(element)!.getBoundingClientRect().right &&
+          titleRect.left >= logo(element)!.getBoundingClientRect().right - 1 &&
           actions().every(
-            action => titleRect.right <= action.getBoundingClientRect().left
+            action => titleRect.right <= action.getBoundingClientRect().left + 1
           )
         );
       });
-      const titleRect = title.getBoundingClientRect();
-      const headerRect = header.getBoundingClientRect();
-      expect((titleRect.left + titleRect.right) / 2).to.be.closeTo(
-        (headerRect.left + headerRect.right) / 2,
-        1
-      );
+      expectTitlePlacement(header, title);
       if (width === 800) {
         const parent = element.parentElement!;
         element.remove();
@@ -325,14 +404,10 @@ describe('OscdLayout customer logo', () => {
           expect(getComputedStyle(user).display).to.equal('none');
         }
         expect(getComputedStyle(user).textOverflow).to.equal('ellipsis');
-        expect((titleRect.left + titleRect.right) / 2).to.be.closeTo(
-          (headerRect.left + headerRect.right) / 2,
-          1
-        );
         if (width >= 600) {
-          expect(titleRect.width).to.be.greaterThan(0);
+          expectTitlePlacement(header, title);
           expect(titleRect.left).to.be.at.least(
-            logo(element)!.getBoundingClientRect().right
+            logo(element)!.getBoundingClientRect().right - 1
           );
           const actionsLeft =
             userRect.width > 0
