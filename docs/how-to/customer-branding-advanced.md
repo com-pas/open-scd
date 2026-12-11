@@ -31,7 +31,8 @@ The app bar, editor tabs, and side drawer are rendered by [`packages/openscd/src
 | What | Where |
 |---|---|
 | Colors | `customer-branding.css`: `--oscd-compas-theme-nav-primary`, `--oscd-compas-theme-nav-primary-active`, `--oscd-compas-theme-nav-primary-text`, `--oscd-compas-theme-nav-primary-text-active`, `--oscd-compas-theme-body-bg`. **Host only** — plugins must not read them. |
-| Logo / extra header slots | Override the layout component. |
+| Logo | `customer-branding.json`, see [customer-branding.md § Logo](./customer-branding.md#logo). |
+| Extra header content | Override `renderHeader()`. Reuse `renderLogo(logo)` when `this.branding.logo` is present. |
 | Static assets | `public/`, referenced with a root-absolute URL (`/public/brand-logo.png`), not `../../public/...`. |
 
 ## High-contrast variant

@@ -5,6 +5,7 @@ Set `--oscd-theme-*` in CSS for plugins, and `--oscd-compas-theme-*` for host ch
 
 Plugin authors: [plugin-theming.md](./plugin-theming.md).  
 Toolbar, plugin-catalog, git modules: [customer-branding-advanced.md](./customer-branding-advanced.md).  
+Logo: [§ Logo](#logo).
 
 (!) Error and warning are `--oscd-theme-error` / `--oscd-theme-warning`. Success / info are still plugin-defined — [ADR-0006](../decisions/0006-customer-branding-add-status-color-tokens.md).
 
@@ -94,8 +95,39 @@ These tokens brand the app bar, editor tabs, and the page background. The `compa
 | `--oscd-compas-theme-nav-primary-text` | `--oscd-theme-base2` | App-bar / tab ink. | Either |
 | `--oscd-compas-theme-nav-primary-text-active` | `--oscd-theme-base2` | Active editor-tab indicator. | Either |
 | `--oscd-compas-theme-body-bg` | Solarized base2 | Page background behind the app. Independent of `--oscd-theme-base2`. | Light/Dark |
+| `--oscd-compas-theme-logo-height` | `30px` | Optional. Height of the [logo](#logo). Width follows the aspect ratio, up to `240px`. | Fixed |
 
 ![Main Navigation Tokens](./assets/customer-branding_main-navigation.png)
+
+## Logo
+
+The host loads `conf/customer-branding.json` at startup, relative to the page's `<base href>`. With a logo, the app bar shows the menu button and the logo on the left, the document name in the center, and the actions on the right. Without a logo, the app bar stays unchanged.
+
+```json
+{
+  "logo": {
+    "src": "/branding/customer-logo.svg",
+    "alt": "Customer"
+  }
+}
+```
+
+- `logo` and `alt` are optional. Without `alt`, screen readers skip the logo.
+- `src` is a root-absolute file path (`/branding/logo.svg`) or a base-relative file path (`branding/logo.svg`). Relative paths are resolved against the page's base URL, not the `conf/` directory. Complete URLs (even to the app's own origin), network paths (`//host/...`), backslashes and control characters are rejected. The resolved URL must have the same origin (scheme, hostname and port) as the app.
+- One logo is used for light and dark mode. Pick one that is readable on `--oscd-compas-theme-nav-primary` in both.
+- A missing or invalid file, an invalid `src`, or an image that fails to load all fall back to the default app bar. The app always starts.
+- The file is read once per page load. Reload the page after changing it.
+- With a logo, the title stays centered in the entire app bar. It is shortened with an ellipsis when space is limited and hidden when the controls leave no centered space. User labels supplied by a layout override stay on one line and are hidden in headers up to `40rem` wide to keep the action buttons visible. Configuration and image errors are reported in the browser console; a missing optional configuration (HTTP 404) is expected.
+- Logo-title centering uses CSS anchor positioning (`anchor-size()`, Baseline 2026). It requires a current browser; older browsers without this feature hide the title when a logo is configured. The logo and action buttons remain available.
+
+The `@compas-oscd/open-scd` package does not ship this file. A CoMPAS container serves it from `/usr/share/nginx/html/conf/`, so a derived image can add the logo without rebuilding the app:
+
+```dockerfile
+COPY customer-branding.json /usr/share/nginx/html/conf/customer-branding.json
+COPY customer-logo.svg /usr/share/nginx/html/branding/customer-logo.svg
+```
+
+`/usr/share/nginx/html/conf` is a volume. If a deployment mounts its own directory there, put `customer-branding.json` into that directory.
 
 ## Solarized palette
 

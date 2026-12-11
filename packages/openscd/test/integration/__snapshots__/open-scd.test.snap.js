@@ -21,51 +21,52 @@ snapshots["open-scd renders menu plugins passed down as props and it looks like 
 `<div>
   <slot>
   </slot>
-  <mwc-top-app-bar-fixed>
-    <mwc-icon-button
-      icon="menu"
-      label="Menu"
-      slot="navigationIcon"
-    >
-    </mwc-icon-button>
+  <header class="app-bar">
+    <div class="app-bar-start">
+      <mwc-icon-button
+        icon="menu"
+        label="Menu"
+      >
+      </mwc-icon-button>
+    </div>
     <div
+      class="app-bar-end"
+      role="toolbar"
+    >
+      <mwc-icon-button
+        disabled=""
+        icon="undo"
+        label="undo"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        disabled=""
+        icon="redo"
+        label="redo"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="list"
+        label="menu.viewLog"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="history"
+        label="menu.viewHistory"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="rule"
+        label="menu.viewDiag"
+      >
+      </mwc-icon-button>
+    </div>
+    <div
+      class="app-bar-title"
       id="title"
-      slot="title"
     >
     </div>
-    <mwc-icon-button
-      disabled=""
-      icon="undo"
-      label="undo"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      disabled=""
-      icon="redo"
-      label="redo"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="list"
-      label="menu.viewLog"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="history"
-      label="menu.viewHistory"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="rule"
-      label="menu.viewDiag"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-  </mwc-top-app-bar-fixed>
+  </header>
   <mwc-drawer
     class="mdc-theme--surface"
     hasheader=""
@@ -411,51 +412,52 @@ snapshots["open-scd renders editor plugins passed down as props and it looks lik
 `<div>
   <slot>
   </slot>
-  <mwc-top-app-bar-fixed>
-    <mwc-icon-button
-      icon="menu"
-      label="Menu"
-      slot="navigationIcon"
-    >
-    </mwc-icon-button>
+  <header class="app-bar">
+    <div class="app-bar-start">
+      <mwc-icon-button
+        icon="menu"
+        label="Menu"
+      >
+      </mwc-icon-button>
+    </div>
     <div
+      class="app-bar-end"
+      role="toolbar"
+    >
+      <mwc-icon-button
+        disabled=""
+        icon="undo"
+        label="undo"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        disabled=""
+        icon="redo"
+        label="redo"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="list"
+        label="menu.viewLog"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="history"
+        label="menu.viewHistory"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="rule"
+        label="menu.viewDiag"
+      >
+      </mwc-icon-button>
+    </div>
+    <div
+      class="app-bar-title"
       id="title"
-      slot="title"
     >
     </div>
-    <mwc-icon-button
-      disabled=""
-      icon="undo"
-      label="undo"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      disabled=""
-      icon="redo"
-      label="redo"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="list"
-      label="menu.viewLog"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="history"
-      label="menu.viewHistory"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="rule"
-      label="menu.viewDiag"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-  </mwc-top-app-bar-fixed>
+  </header>
   <mwc-drawer
     class="mdc-theme--surface"
     hasheader=""
@@ -801,51 +803,52 @@ snapshots["open-scd layout looks like its snapshot"] =
 `<div>
   <slot>
   </slot>
-  <mwc-top-app-bar-fixed>
-    <mwc-icon-button
-      icon="menu"
-      label="Menu"
-      slot="navigationIcon"
-    >
-    </mwc-icon-button>
+  <header class="app-bar">
+    <div class="app-bar-start">
+      <mwc-icon-button
+        icon="menu"
+        label="Menu"
+      >
+      </mwc-icon-button>
+    </div>
     <div
+      class="app-bar-end"
+      role="toolbar"
+    >
+      <mwc-icon-button
+        disabled=""
+        icon="undo"
+        label="undo"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        disabled=""
+        icon="redo"
+        label="redo"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="list"
+        label="menu.viewLog"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="history"
+        label="menu.viewHistory"
+      >
+      </mwc-icon-button>
+      <mwc-icon-button
+        icon="rule"
+        label="menu.viewDiag"
+      >
+      </mwc-icon-button>
+    </div>
+    <div
+      class="app-bar-title"
       id="title"
-      slot="title"
     >
     </div>
-    <mwc-icon-button
-      disabled=""
-      icon="undo"
-      label="undo"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      disabled=""
-      icon="redo"
-      label="redo"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="list"
-      label="menu.viewLog"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="history"
-      label="menu.viewHistory"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-    <mwc-icon-button
-      icon="rule"
-      label="menu.viewDiag"
-      slot="actionItems"
-    >
-    </mwc-icon-button>
-  </mwc-top-app-bar-fixed>
+  </header>
   <mwc-drawer
     class="mdc-theme--surface"
     hasheader=""

@@ -1,4 +1,5 @@
-import { expect, fixture, html, waitUntil } from '@open-wc/testing';
+import { expect, fixture, html, nextFrame, waitUntil } from '@open-wc/testing';
+import { restore, stub } from 'sinon';
 import { TabBar } from '@material/mwc-tab-bar';
 import { XMLEditor } from '@openscd/oscd-editor';
 
@@ -157,5 +158,226 @@ describe('OscdLayout editor selection', () => {
 
     expect(element.shadowRoot!.querySelector('test-first-editor')).not.to.exist;
     expect(element.shadowRoot!.querySelector('test-second-editor')).to.exist;
+  });
+});
+
+describe('OscdLayout customer logo', () => {
+  const logoPath = '/test/testfiles/customer-logo.svg';
+
+  class UserLayout extends OscdLayout {
+    username = '';
+
+    protected renderActionItems() {
+      return this.componentHtml`
+        <span slot="actionItems">Logged in as ${this.username}</span>
+        ${super.renderActionItems()}
+      `;
+    }
+  }
+  customElements.define('test-user-layout', UserLayout);
+
+  beforeEach(() => stub(console, 'warn'));
+  afterEach(() => restore());
+
+  async function renderLayout(
+    config: unknown,
+    username?: string
+  ): Promise<OscdLayout> {
+    const fetch = stub(window, 'fetch').resolves(
+      new Response(JSON.stringify(config))
+    );
+    const host = Object.assign(new EventTarget(), { storedPlugins: [] });
+    const editor = new XMLEditor();
+    const element = await fixture<OscdLayout>(
+      username === undefined
+        ? html`<oscd-layout .host=${host} .editor=${editor}></oscd-layout>`
+        : html`<test-user-layout
+            .host=${host}
+            .editor=${editor}
+            .username=${username}
+          ></test-user-layout>`
+    );
+    await waitUntil(() => fetch.called);
+    return element;
+  }
+
+  const logo = (element: OscdLayout) =>
+    element.shadowRoot!.querySelector<HTMLImageElement>('#logo');
+  const appBar = (element: OscdLayout) =>
+    element.shadowRoot!.querySelector<HTMLElement>('header.app-bar')!;
+
+  it('keeps the default header without a logo', async () => {
+    const element = await renderLayout({});
+    await nextFrame();
+
+    expect(logo(element)).not.to.exist;
+    expect(appBar(element).classList.contains('has-logo')).to.be.false;
+  });
+
+  it('renders the configured logo and centers the title', async () => {
+    const element = await renderLayout({
+      logo: { src: logoPath, alt: 'ACME' },
+    });
+    await waitUntil(() => logo(element)?.naturalWidth);
+
+    expect(logo(element)).to.have.attribute(
+      'src',
+      new URL(logoPath, location.origin).href
+    );
+    expect(logo(element)).to.have.attribute('alt', 'ACME');
+    expect(appBar(element).classList.contains('has-logo')).to.be.true;
+    expect(element.shadowRoot!.querySelector('#title')).to.have.class(
+      'app-bar-title'
+    );
+  });
+
+  it('restores the default header when the logo fails to load', async () => {
+    const element = await renderLayout({ logo: { src: logoPath } });
+    await waitUntil(() => logo(element));
+
+    logo(element)!.dispatchEvent(new Event('error'));
+    await element.updateComplete;
+
+    expect(logo(element)).not.to.exist;
+    expect(appBar(element).classList.contains('has-logo')).to.be.false;
+    expect(console.warn).to.have.been.calledOnce;
+  });
+
+  it('does not reload the configuration when reconnected', async () => {
+    const element = await renderLayout({ logo: { src: logoPath } });
+    await waitUntil(() => logo(element));
+    const parent = element.parentElement!;
+    element.remove();
+    parent.append(element);
+    await element.updateComplete;
+
+    expect(window.fetch).to.have.been.calledOnce;
+    expect(logo(element)).to.exist;
+  });
+
+  it('keeps a long title centered in the header after resizing and reconnecting', async () => {
+    const element = await renderLayout({ logo: { src: logoPath } });
+    element.docName = 'A_very_long_substation_document_name_'.repeat(5);
+    await waitUntil(() => logo(element)?.naturalWidth);
+    const header = appBar(element);
+    const title = element.shadowRoot!.querySelector<HTMLElement>('#title')!;
+    const actions = () =>
+      Array.from(
+        header.querySelectorAll<HTMLElement>('.app-bar-end mwc-icon-button')
+      );
+
+    for (const width of [1280, 800, 600]) {
+      header.style.width = `${width}px`;
+      await waitUntil(() => {
+        const titleRect = title.getBoundingClientRect();
+        return (
+          titleRect.width > 0 &&
+          titleRect.left >= logo(element)!.getBoundingClientRect().right &&
+          actions().every(
+            action => titleRect.right <= action.getBoundingClientRect().left
+          )
+        );
+      });
+      const titleRect = title.getBoundingClientRect();
+      const headerRect = header.getBoundingClientRect();
+      expect((titleRect.left + titleRect.right) / 2).to.be.closeTo(
+        (headerRect.left + headerRect.right) / 2,
+        1
+      );
+      if (width === 800) {
+        const parent = element.parentElement!;
+        element.remove();
+        parent.append(element);
+        await element.updateComplete;
+      }
+    }
+  });
+
+  for (const username of [
+    'Max Mustermann',
+    'LongCustomerUsername'.repeat(10),
+  ]) {
+    it(`keeps the user label on one line and the actions visible (${username.length} characters)`, async () => {
+      const element = await renderLayout({ logo: { src: logoPath } }, username);
+      element.docName = 'A_very_long_substation_document_name_'.repeat(5);
+      await waitUntil(() => logo(element)?.naturalWidth);
+      logo(element)!.style.width = '240px';
+      const header = appBar(element);
+      const title = element.shadowRoot!.querySelector<HTMLElement>('#title')!;
+      const user = header.querySelector<HTMLElement>('.app-bar-end > span')!;
+      const buttons = Array.from(
+        header.querySelectorAll<HTMLElement>('.app-bar-end mwc-icon-button')
+      );
+
+      for (const width of [1280, 800, 600, 400]) {
+        header.style.width = `${width}px`;
+        await nextFrame();
+        await nextFrame();
+        const headerRect = header.getBoundingClientRect();
+        const titleRect = title.getBoundingClientRect();
+        const userRect = user.getBoundingClientRect();
+        expect(userRect.height).to.be.lessThan(32);
+        if (width > 640) {
+          expect(userRect.width).to.be.greaterThan(0);
+          expect(userRect.top).to.be.at.least(headerRect.top);
+          expect(userRect.bottom).to.be.at.most(headerRect.bottom);
+        } else {
+          expect(getComputedStyle(user).display).to.equal('none');
+        }
+        expect(getComputedStyle(user).textOverflow).to.equal('ellipsis');
+        expect((titleRect.left + titleRect.right) / 2).to.be.closeTo(
+          (headerRect.left + headerRect.right) / 2,
+          1
+        );
+        if (width >= 600) {
+          expect(titleRect.width).to.be.greaterThan(0);
+          expect(titleRect.left).to.be.at.least(
+            logo(element)!.getBoundingClientRect().right
+          );
+          const actionsLeft =
+            userRect.width > 0
+              ? userRect.left
+              : buttons[0].getBoundingClientRect().left;
+          expect(titleRect.right).to.be.at.most(actionsLeft);
+        }
+        buttons.forEach(button => {
+          const buttonRect = button.getBoundingClientRect();
+          expect(buttonRect.width).to.equal(48);
+          expect(buttonRect.left).to.be.at.least(headerRect.left);
+          expect(buttonRect.right).to.be.at.most(headerRect.right);
+        });
+      }
+    });
+  }
+
+  it('keeps the user label and actions within the default header', async () => {
+    const element = await renderLayout({}, 'LongCustomerUsername'.repeat(10));
+    element.docName = 'A_very_long_substation_document_name_'.repeat(5);
+    const header = appBar(element);
+    const user = header.querySelector<HTMLElement>('.app-bar-end > span')!;
+
+    for (const width of [1280, 600, 400]) {
+      header.style.width = `${width}px`;
+      await nextFrame();
+      await nextFrame();
+      const headerRect = header.getBoundingClientRect();
+      const userRect = user.getBoundingClientRect();
+      const titleRect = header.querySelector('#title')!.getBoundingClientRect();
+      expect(userRect.height).to.be.lessThan(32);
+      const actionsLeft =
+        userRect.width > 0
+          ? userRect.left
+          : header
+              .querySelector('.app-bar-end mwc-icon-button')!
+              .getBoundingClientRect().left;
+      expect(titleRect.right).to.be.at.most(actionsLeft);
+      header
+        .querySelectorAll('.app-bar-end mwc-icon-button')
+        .forEach(button => {
+          expect(button.getBoundingClientRect().right).to.be.at.most(
+            headerRect.right
+          );
+        });
+    }
   });
 });

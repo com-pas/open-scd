@@ -9,6 +9,7 @@ import {
   query,
   css,
 } from 'lit-element';
+import { nothing } from 'lit-html';
 import { get } from 'lit-translate';
 import { classMap } from 'lit-html/directives/class-map.js';
 import { newPendingStateEvent } from '@compas-oscd/core';
@@ -53,6 +54,11 @@ import {OscdCustomPluginDialog} from "./plugin-manager/custom-plugin-dialog.js";
 import "./plugin-manager/custom-plugin-dialog.js";
 import "./menu-tabs/menu-tabs.js";
 import { TabActivatedEvent } from "./menu-tabs/menu-tabs.js";
+import {
+  CustomerBranding,
+  CustomerLogo,
+  loadCustomerBranding,
+} from './customer-branding.js';
 
 /**
  * This is a template literal tag function. See:
@@ -122,6 +128,8 @@ export class OscdLayout extends LitElement {
   @state() validated: Promise<void> = Promise.resolve();
   @state() shouldValidate = false;
   @state() activeEditor: Plugin | undefined = this.calcActiveEditors()[0];
+  @state() protected branding: CustomerBranding = {};
+  private brandingRequested = false;
 
   @query('#menu') menuUI!: Drawer;
   @query('#menuContent') menuContent!: List;
@@ -333,6 +341,10 @@ export class OscdLayout extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
+    if (!this.brandingRequested) {
+      this.brandingRequested = true;
+      loadCustomerBranding().then(branding => (this.branding = branding));
+    }
     this.host.addEventListener('close-drawer', async () => {
       this.menuUI.open = false;
     });
@@ -370,7 +382,6 @@ export class OscdLayout extends LitElement {
       this.pluginDownloadUI.show();
     });
   }
-
 
   private generateMenu(plugins:Plugin[], kind: 'top' | 'middle' | 'bottom'): (MenuItem | 'divider')[]{
     return plugins.map(plugin => {
@@ -444,7 +455,6 @@ export class OscdLayout extends LitElement {
 
     return html`
     <mwc-icon-button
-      slot="actionItems"
       icon="${me.icon}"
       label="${me.name}"
       ?disabled=${me.disabled?.() || !me.action}
@@ -458,30 +468,40 @@ export class OscdLayout extends LitElement {
 
   /** Renders top bar which features icon buttons for undo, redo, log, scl history and diagnostics*/
   protected renderHeader(): TemplateResult {
-    return html`<mwc-top-app-bar-fixed>
-      <mwc-icon-button
-        icon="menu"
-        label="Menu"
-        slot="navigationIcon"
-        @click=${() => (this.menuUI.open = true)}
-      ></mwc-icon-button>
+    const { logo } = this.branding;
+    // Both size anchors must precede the title in DOM order.
+    return html`<header class=${logo ? 'app-bar has-logo' : 'app-bar'}>
+      <div class="app-bar-start">
+        <mwc-icon-button
+          icon="menu"
+          label="Menu"
+          @click=${() => (this.menuUI.open = true)}
+        ></mwc-icon-button>
+        ${logo ? this.renderLogo(logo) : nothing}
+      </div>
+      <div class="app-bar-end" role="toolbar">${this.renderActionItems()}</div>
       ${this.renderTitle()}
-      ${this.renderActionItems()}
-    </mwc-top-app-bar-fixed>`;
+    </header>`;
   }
 
-  /**
-   * Renders the title section in the top bar
-   * Make sure to use slot="title" for the returned template
-   */
+  protected renderLogo({ src, alt }: CustomerLogo): TemplateResult {
+    return html`<img
+      id="logo"
+      src=${src}
+      alt=${alt}
+      @error=${() => {
+        console.warn('Ignoring customer branding: logo image failed to load.');
+        this.branding = {};
+      }}
+    />`;
+  }
+
+  /** Renders the document name. The element keeps id="title". */
   protected renderTitle(): TemplateResult {
-    return  html`<div slot="title" id="title">${this.docName}</div>`;
+    return html`<div class="app-bar-title" id="title">${this.docName}</div>`;
   }
 
-  /**
-   * Renders the action items for the top bar
-   * Make sure to use slot="actionItems" for each element
-   */
+  /** Renders the action buttons on the right side of the top bar. */
   protected renderActionItems(): TemplateResult {
     return  html`${this.menu.map(this.renderActionItem)}`;
   }
@@ -717,7 +737,17 @@ export class OscdLayout extends LitElement {
       color: var(--oscd-base01);
     }
 
-    mwc-top-app-bar-fixed {
+    .app-bar {
+      position: relative;
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      flex: 0 0 auto;
+      box-sizing: border-box;
+      height: 64px;
+      background: var(--oscd-internal-nav-primary);
+      color: var(--oscd-internal-nav-primary-text);
       /* Do not use --oscd-primary here (that token is plugin-facing and may be adaptive). */
       --mdc-theme-primary: var(--oscd-internal-nav-primary);
       --mdc-theme-on-primary: var(--oscd-internal-nav-primary-text);
@@ -726,6 +756,112 @@ export class OscdLayout extends LitElement {
         var(--oscd-internal-nav-primary-text) 38%,
         transparent
       );
+    }
+
+    .app-bar-start,
+    .app-bar-end {
+      box-sizing: border-box;
+      grid-row: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+    }
+
+    .has-logo .app-bar-start,
+    .app-bar-end {
+      max-width: calc(50cqw - 2rem);
+    }
+
+    .app-bar-start {
+      anchor-name: --app-bar-start;
+      grid-column: 1;
+    }
+
+    .app-bar-end {
+      anchor-name: --app-bar-end;
+      grid-column: 3;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      min-width: min-content;
+    }
+
+    .app-bar-end:has(> span) {
+      grid-template-columns: minmax(0, max-content);
+    }
+
+    .app-bar-start > mwc-icon-button {
+      flex-shrink: 0;
+    }
+
+    .app-bar-end > span {
+      min-width: 0;
+      max-width: 12rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @container (max-width: 40rem) {
+      .app-bar-end > span {
+        display: none;
+      }
+
+      .app-bar-end:has(> span) {
+        grid-template-columns: none;
+      }
+    }
+
+    .app-bar-title {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      padding: 8px 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-font-smoothing: antialiased;
+      font-family: var(
+        --mdc-typography-headline6-font-family,
+        var(--mdc-typography-font-family, Roboto, sans-serif)
+      );
+      font-size: var(--mdc-typography-headline6-font-size, 1.25rem);
+      line-height: var(--mdc-typography-headline6-line-height, 2rem);
+      font-weight: var(--mdc-typography-headline6-font-weight, 500);
+      letter-spacing: var(--mdc-typography-headline6-letter-spacing, 0.0125em);
+      text-decoration: var(--mdc-typography-headline6-text-decoration, inherit);
+      text-transform: var(--mdc-typography-headline6-text-transform, inherit);
+    }
+
+    .has-logo .app-bar-title {
+      position: absolute;
+      position-anchor: --app-bar-start;
+      grid-column: 1 / -1;
+      inset-inline: 0;
+      width: 100%;
+      max-width: 0;
+      max-width: max(
+        0px,
+        calc(
+          100% - 2 * max(
+              anchor-size(--app-bar-start width),
+              anchor-size(--app-bar-end width)
+            )
+        )
+      );
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    #logo {
+      display: block;
+      min-width: 0;
+      height: var(--oscd-compas-theme-logo-height, 30px);
+      max-width: 240px;
+      object-fit: contain;
+      margin-inline: 8px;
     }
 
     mwc-tab {

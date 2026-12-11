@@ -446,10 +446,6 @@ export class OscdSettings extends LitElement {
   }
 
   static styles = css`
-    mwc-top-app-bar-fixed {
-      --mdc-theme-text-disabled-on-light: rgba(255, 255, 255, 0.38);
-    } /* hack to fix disabled icon buttons rendering black */
-
     mwc-tab {
       background-color: var(--primary);
       --mdc-theme-primary: var(--mdc-theme-on-primary);
