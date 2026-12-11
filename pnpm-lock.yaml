@@ -405,9 +405,6 @@ importers:
       '@material/mwc-textfield':
         specifier: 0.22.1
         version: 0.22.1
-      '@material/mwc-top-app-bar-fixed':
-        specifier: 0.22.1
-        version: 0.22.1
       '@openscd/oscd-api':
         specifier: 0.1.6
         version: 0.1.6
@@ -1740,14 +1737,6 @@ packages:
     resolution: {integrity: sha512-7xLlW2B1wMnCi2JSlOELELPEUda0w6bWpjn4LB4UPi1hAWG8VR+Rn5rR6q4NDav9pad+qA7+PGjNlE32xVUm7g==}
     deprecated: MWC beta is longer supported. Please upgrade to @material/web
 
-  '@material/mwc-top-app-bar-fixed@0.22.1':
-    resolution: {integrity: sha512-ZpQGKmqmSHp1izqX1U0S+3E8s5xLSB81cjFlQPFKG6arU6TO8Xqyzd05JPfFHfau5aZeHQuJB0MOGN2QT31UCw==}
-    deprecated: MWC beta is longer supported. Please upgrade to @material/web
-
-  '@material/mwc-top-app-bar@0.22.1':
-    resolution: {integrity: sha512-SHQLjMrHRYsJaT0+8rNjkYW9LDi93AsGX+USuCYhVPeMhBUcqVmr09lTCqj3xyJ3JAy43XONPhtXjxlMT1jCNg==}
-    deprecated: MWC beta is longer supported. Please upgrade to @material/web
-
   '@material/notched-outline@12.0.0-canary.22d29cbb4.0':
     resolution: {integrity: sha512-LgVwQri2sI/EnAbSjyyzhifjcBKpYO48oy6HyRg6Cq/ZxOgNv3u/VG4fE3ToyNLe8pMPkfQsn2g8czuZoRYwxg==}
 
@@ -1807,9 +1796,6 @@ packages:
 
   '@material/tokens@14.0.0':
     resolution: {integrity: sha512-SXgB9VwsKW4DFkHmJfDIS0x0cGdMWC1D06m6z/WQQ5P5j6/m0pKrbHVlrLzXcRjau+mFhXGvj/KyPo9Pp/Rc8Q==}
-
-  '@material/top-app-bar@12.0.0-canary.22d29cbb4.0':
-    resolution: {integrity: sha512-fTS0kOHyUAKBhtz8olDvsCtZ6VxJEJ5QNUAZdHbJsTjig87poLLUP2CKJ18t5DjzW/KFMFjNYMSbah6NOREvqg==}
 
   '@material/touch-target@12.0.0-canary.22d29cbb4.0':
     resolution: {integrity: sha512-aPEMmR+xRI5ywD9JM+njTgU14CCsgRSS7CLZwd+wsfJkMYPCi8rBM3t23bu/jILa4IT6TIe32Ew1xIBVxJNpgQ==}
@@ -9567,21 +9553,6 @@ snapshots:
       lit-html: 1.4.1
       tslib: 2.8.1
 
-  '@material/mwc-top-app-bar-fixed@0.22.1':
-    dependencies:
-      '@material/mwc-top-app-bar': 0.22.1
-      '@material/top-app-bar': 12.0.0-canary.22d29cbb4.0
-      lit-element: 2.5.1
-      tslib: 2.8.1
-
-  '@material/mwc-top-app-bar@0.22.1':
-    dependencies:
-      '@material/mwc-base': 0.22.1
-      '@material/top-app-bar': 12.0.0-canary.22d29cbb4.0
-      lit-element: 2.5.1
-      lit-html: 1.4.1
-      tslib: 2.8.1
-
   '@material/notched-outline@12.0.0-canary.22d29cbb4.0':
     dependencies:
       '@material/base': 12.0.0-canary.22d29cbb4.0
@@ -9774,18 +9745,6 @@ snapshots:
   '@material/tokens@14.0.0':
     dependencies:
       '@material/elevation': 14.0.0
-
-  '@material/top-app-bar@12.0.0-canary.22d29cbb4.0':
-    dependencies:
-      '@material/animation': 12.0.0-canary.22d29cbb4.0
-      '@material/base': 12.0.0-canary.22d29cbb4.0
-      '@material/elevation': 12.0.0-canary.22d29cbb4.0
-      '@material/ripple': 12.0.0-canary.22d29cbb4.0
-      '@material/rtl': 12.0.0-canary.22d29cbb4.0
-      '@material/shape': 12.0.0-canary.22d29cbb4.0
-      '@material/theme': 12.0.0-canary.22d29cbb4.0
-      '@material/typography': 12.0.0-canary.22d29cbb4.0
-      tslib: 2.8.1
 
   '@material/touch-target@12.0.0-canary.22d29cbb4.0':
     dependencies:
