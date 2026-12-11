@@ -41739,7 +41739,7 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
     }
   `,p([k({type:Array})],bL.prototype,`editors`,void 0),p([k({type:Object})],bL.prototype,`activeEditor`,null),p([A()],bL.prototype,`activeTabIndex`,void 0),bL=p([O(`oscd-menu-tabs`)],bL);function xL({name:e,icon:t},n){return D`
     <mwc-tab class="${n?`active`:``}" label=${e} icon=${t||`edit`}> </mwc-tab>
-  `}var SL=`oscd-editor-tab-activated`,CL=`conf/customer-branding.json`;async function wL(){try{let e=await fetch(CL);return e.status===404?{}:e.ok?TL(await e.json()):kL(`configuration request failed (${e.status})`)}catch{return kL(`configuration could not be loaded or parsed`)}}function TL(e){if(!OL(e))return kL(`expected a JSON object`);if(e.logo===void 0)return{};let t=EL(e.logo);return t?{logo:t}:kL(`invalid logo configuration`)}function EL(e){if(!OL(e)||typeof e.src!=`string`)return;let t=DL(e.src);if(t)return{src:t,alt:typeof e.alt==`string`?e.alt:``}}function DL(e){let t=e.trim();if(!(!t||t.startsWith(`//`)||t.includes(`\\`)||t.split(`/`)[0].includes(`:`)||Array.from(e).some(e=>e.charCodeAt(0)<32||e.charCodeAt(0)===127)))try{let e=new URL(t,document.baseURI);return e.origin===window.location.origin?e.href:void 0}catch{return}}function OL(e){return typeof e==`object`&&!!e&&!Array.isArray(e)}function kL(e){return console.warn(`Ignoring customer branding: ${e}.`),{}}function AL(e,...t){let n=[...t],r=n.shift(),i=n.pop();if(r!==i)throw Error(`Opening tag <${r}> does not match closing tag </${i}>.`);let a=[...e],o=a.shift(),s=a.shift(),c=a.pop(),l=a.pop();return a.unshift(`${o}${r}${s}`),a.push(`${l}${i}${c}`),D(a,...n)}var jL=class extends N{constructor(){super(...arguments),this.doc=null,this.docName=``,this.editCount=-1,this.plugins=[],this.validated=Promise.resolve(),this.shouldValidate=!1,this.activeEditor=this.calcActiveEditors()[0],this.branding={},this.brandingRequested=!1,this.headerResizeObserver=new ResizeObserver(()=>this.resizeHeader())}update(e){if(e.has(`plugins`)||e.has(`doc`)||e.has(`activeEditor`)){let e=this.calcActiveEditors();this.activeEditor=e.find(e=>e.name===this.activeEditor?.name&&e.src===this.activeEditor?.src)??e[0]}super.update(e)}render(){return D`
+  `}var SL=`oscd-editor-tab-activated`,CL=`conf/customer-branding.json`;async function wL(){try{let e=await fetch(CL);return e.status===404?{}:e.ok?TL(await e.json()):kL(`configuration request failed (${e.status})`)}catch{return kL(`configuration could not be loaded or parsed`)}}function TL(e){if(!OL(e))return kL(`expected a JSON object`);if(e.logo===void 0)return{};let t=EL(e.logo);return t?{logo:t}:kL(`invalid logo configuration`)}function EL(e){if(!OL(e)||typeof e.src!=`string`)return;let t=DL(e.src);if(t)return{src:t,alt:typeof e.alt==`string`?e.alt:``}}function DL(e){let t=e.trim();if(!(!t||t.startsWith(`//`)||t.includes(`\\`)||t.split(`/`)[0].includes(`:`)||Array.from(e).some(e=>e.charCodeAt(0)<32||e.charCodeAt(0)===127)))try{let e=new URL(t,document.baseURI);return e.origin===window.location.origin?e.href:void 0}catch{return}}function OL(e){return typeof e==`object`&&!!e&&!Array.isArray(e)}function kL(e){return console.warn(`Ignoring customer branding: ${e}.`),{}}function AL(e,...t){let n=[...t],r=n.shift(),i=n.pop();if(r!==i)throw Error(`Opening tag <${r}> does not match closing tag </${i}>.`);let a=[...e],o=a.shift(),s=a.shift(),c=a.pop(),l=a.pop();return a.unshift(`${o}${r}${s}`),a.push(`${l}${i}${c}`),D(a,...n)}var jL=class extends N{constructor(){super(...arguments),this.doc=null,this.docName=``,this.editCount=-1,this.plugins=[],this.validated=Promise.resolve(),this.shouldValidate=!1,this.activeEditor=this.calcActiveEditors()[0],this.branding={},this.brandingRequested=!1}update(e){if(e.has(`plugins`)||e.has(`doc`)||e.has(`activeEditor`)){let e=this.calcActiveEditors();this.activeEditor=e.find(e=>e.name===this.activeEditor?.name&&e.src===this.activeEditor?.src)??e[0]}super.update(e)}render(){return D`
       <div
         @open-plugin-download=${()=>this.pluginDownloadUI.show()}
         @oscd-activate-editor=${this.handleActivateEditorByEvent}
@@ -41753,7 +41753,7 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
       <oscd-custom-plugin-dialog id="pluginAdd"></oscd-custom-plugin-dialog>
     `}renderPluginUI(){return D`
       <oscd-plugin-manager id="pluginManager" .plugins=${this.plugins}></oscd-plugin-manager>
-    `}get validators(){return this.plugins.filter(e=>e.active&&e.kind===`validator`)}get menuEntries(){return this.plugins.filter(e=>e.active&&e.kind===`menu`)}get topMenu(){return this.menuEntries.filter(e=>e.position===`top`)}get middleMenu(){return this.menuEntries.filter(e=>e.position===`middle`)}get bottomMenu(){return this.menuEntries.filter(e=>e.position===`bottom`)}get menu(){let e=this.generateMenu(this.topMenu,`top`),t=this.generateMenu(this.middleMenu,`middle`),n=this.generateMenu(this.bottomMenu,`bottom`),r=this.generateValidatorMenus(this.validators),i=this.editor.past.length>0,a=this.editor.future.length>0;return t.length>0&&t.push(`divider`),n.length>0&&n.push(`divider`),[`divider`,...e,`divider`,{icon:`undo`,name:`undo`,actionItem:!0,action:()=>{this.editor.undo()},disabled:()=>!i,kind:`static`,content:{tag:``}},{icon:`redo`,name:`redo`,actionItem:!0,action:()=>{this.editor.redo()},disabled:()=>!a,kind:`static`,content:{tag:``}},...r,{icon:`list`,name:`menu.viewLog`,actionItem:!0,action:()=>{this.dispatchEvent(mL(!0,pL.log))},kind:`static`,content:{tag:``}},{icon:`history`,name:`menu.viewHistory`,actionItem:!0,action:()=>{this.dispatchEvent(mL(!0,pL.history))},kind:`static`,content:{tag:``}},{icon:`rule`,name:`menu.viewDiag`,actionItem:!0,action:()=>{this.dispatchEvent(mL(!0,pL.diagnostic))},kind:`static`,content:{tag:``}},`divider`,...t,{icon:`settings`,name:`settings.title`,action:()=>{this.dispatchEvent(sc(!0))},kind:`static`,content:{tag:``}},...n,{icon:`extension`,name:`plugins.heading`,action:()=>this.pluginUI.show(),kind:`static`,content:{tag:``}}]}get editors(){return this.plugins.filter(e=>e.active&&e.kind===`editor`)}handleKeyPress(e){if(!e.ctrlKey)return;let t={m:()=>this.menuUI.open=!this.menuUI.open,o:()=>this.menuUI.querySelector(`mwc-list-item[iconid="folder_open"]`)?.click(),O:()=>this.menuUI.querySelector(`mwc-list-item[iconid="create_new_folder"]`)?.click(),s:()=>this.menuUI.querySelector(`mwc-list-item[iconid="save"]`)?.click(),P:()=>this.pluginUI.show()}[e.key];t&&(e.preventDefault(),t())}connectedCallback(){super.connectedCallback(),this.requestUpdate(),this.brandingRequested||(this.brandingRequested=!0,wL().then(e=>this.branding=e)),this.host.addEventListener(`close-drawer`,async()=>{this.menuUI.open=!1}),this.host.addEventListener(`validate`,async()=>{this.shouldValidate=!0,await this.validated,this.shouldValidate&&(this.shouldValidate=!1,this.validated=Promise.allSettled(this.menuUI.querySelector(`mwc-list`).items.filter(e=>e.className===`validator`).map(e=>{let t=e.dataset.src??``,n=this.getMenuContent(t);if(n)return this.dispatchEvent(hL(t)),n.validate()})).then(),this.dispatchEvent(Ys(this.validated)))}),this.handleKeyPress=this.handleKeyPress.bind(this),document.onkeydown=this.handleKeyPress,document.addEventListener(`open-plugin-download`,()=>{this.pluginDownloadUI.show()})}disconnectedCallback(){this.headerResizeObserver.disconnect(),super.disconnectedCallback()}updated(e){if(super.updated(e),this.headerResizeObserver.disconnect(),!this.isConnected)return;let t=this.shadowRoot?.querySelector(`.app-bar`);t&&(this.headerResizeObserver.observe(t),t.querySelectorAll(`.app-bar-start, .app-bar-end, .app-bar-end > mwc-icon-button`).forEach(e=>this.headerResizeObserver.observe(e)),this.resizeHeader())}resizeHeader(){let e=this.shadowRoot?.querySelector(`.app-bar`),t=e?.querySelector(`.app-bar-start`),n=e?.querySelector(`.app-bar-end`);if(!e||!t||!n)return;let r=Array.from(n.querySelectorAll(`:scope > mwc-icon-button`)).reduce((e,t)=>e+t.getBoundingClientRect().width,0),i=getComputedStyle(n);n.style.minWidth=`${r+parseFloat(i.paddingLeft)+parseFloat(i.paddingRight)}px`;let a=Math.max(t.getBoundingClientRect().width,n.getBoundingClientRect().width);e.style.setProperty(`--app-bar-title-width`,`${Math.max(0,e.clientWidth-2*a)}px`)}generateMenu(e,t){return e.map(e=>({icon:e.icon||GL.menu,name:e.name,src:e.src,action:t=>{let n=this.getMenuContent(e.src);n&&this.dispatchEvent(Ys(n.run()))},disabled:()=>e.requireDoc&&this.doc===null,content:e.content??{tag:``},kind:t}))}generateValidatorMenus(e){return e.map(e=>({icon:e.icon||GL.validator,name:e.name,src:e.src,action:t=>{this.dispatchEvent(hL(e.src));let n=this.getMenuContent(e.src);n&&this.dispatchEvent(Ys(n.validate()))},disabled:()=>this.doc===null,content:e.content??{tag:``},kind:`validator`}))}renderMenuItem(e){let t=e===`divider`,n=e!==`divider`&&e.actionItem;return t?D`<li divider padded role="separator"></li>`:n?D``:D`
+    `}get validators(){return this.plugins.filter(e=>e.active&&e.kind===`validator`)}get menuEntries(){return this.plugins.filter(e=>e.active&&e.kind===`menu`)}get topMenu(){return this.menuEntries.filter(e=>e.position===`top`)}get middleMenu(){return this.menuEntries.filter(e=>e.position===`middle`)}get bottomMenu(){return this.menuEntries.filter(e=>e.position===`bottom`)}get menu(){let e=this.generateMenu(this.topMenu,`top`),t=this.generateMenu(this.middleMenu,`middle`),n=this.generateMenu(this.bottomMenu,`bottom`),r=this.generateValidatorMenus(this.validators),i=this.editor.past.length>0,a=this.editor.future.length>0;return t.length>0&&t.push(`divider`),n.length>0&&n.push(`divider`),[`divider`,...e,`divider`,{icon:`undo`,name:`undo`,actionItem:!0,action:()=>{this.editor.undo()},disabled:()=>!i,kind:`static`,content:{tag:``}},{icon:`redo`,name:`redo`,actionItem:!0,action:()=>{this.editor.redo()},disabled:()=>!a,kind:`static`,content:{tag:``}},...r,{icon:`list`,name:`menu.viewLog`,actionItem:!0,action:()=>{this.dispatchEvent(mL(!0,pL.log))},kind:`static`,content:{tag:``}},{icon:`history`,name:`menu.viewHistory`,actionItem:!0,action:()=>{this.dispatchEvent(mL(!0,pL.history))},kind:`static`,content:{tag:``}},{icon:`rule`,name:`menu.viewDiag`,actionItem:!0,action:()=>{this.dispatchEvent(mL(!0,pL.diagnostic))},kind:`static`,content:{tag:``}},`divider`,...t,{icon:`settings`,name:`settings.title`,action:()=>{this.dispatchEvent(sc(!0))},kind:`static`,content:{tag:``}},...n,{icon:`extension`,name:`plugins.heading`,action:()=>this.pluginUI.show(),kind:`static`,content:{tag:``}}]}get editors(){return this.plugins.filter(e=>e.active&&e.kind===`editor`)}handleKeyPress(e){if(!e.ctrlKey)return;let t={m:()=>this.menuUI.open=!this.menuUI.open,o:()=>this.menuUI.querySelector(`mwc-list-item[iconid="folder_open"]`)?.click(),O:()=>this.menuUI.querySelector(`mwc-list-item[iconid="create_new_folder"]`)?.click(),s:()=>this.menuUI.querySelector(`mwc-list-item[iconid="save"]`)?.click(),P:()=>this.pluginUI.show()}[e.key];t&&(e.preventDefault(),t())}connectedCallback(){super.connectedCallback(),this.brandingRequested||(this.brandingRequested=!0,wL().then(e=>this.branding=e)),this.host.addEventListener(`close-drawer`,async()=>{this.menuUI.open=!1}),this.host.addEventListener(`validate`,async()=>{this.shouldValidate=!0,await this.validated,this.shouldValidate&&(this.shouldValidate=!1,this.validated=Promise.allSettled(this.menuUI.querySelector(`mwc-list`).items.filter(e=>e.className===`validator`).map(e=>{let t=e.dataset.src??``,n=this.getMenuContent(t);if(n)return this.dispatchEvent(hL(t)),n.validate()})).then(),this.dispatchEvent(Ys(this.validated)))}),this.handleKeyPress=this.handleKeyPress.bind(this),document.onkeydown=this.handleKeyPress,document.addEventListener(`open-plugin-download`,()=>{this.pluginDownloadUI.show()})}generateMenu(e,t){return e.map(e=>({icon:e.icon||GL.menu,name:e.name,src:e.src,action:t=>{let n=this.getMenuContent(e.src);n&&this.dispatchEvent(Ys(n.run()))},disabled:()=>e.requireDoc&&this.doc===null,content:e.content??{tag:``},kind:t}))}generateValidatorMenus(e){return e.map(e=>({icon:e.icon||GL.validator,name:e.name,src:e.src,action:t=>{this.dispatchEvent(hL(e.src));let n=this.getMenuContent(e.src);n&&this.dispatchEvent(Ys(n.validate()))},disabled:()=>this.doc===null,content:e.content??{tag:``},kind:`validator`}))}renderMenuItem(e){let t=e===`divider`,n=e!==`divider`&&e.actionItem;return t?D`<li divider padded role="separator"></li>`:n?D``:D`
       <mwc-list-item
         class="${e.kind}"
         iconid="${e.icon}"
@@ -41780,8 +41780,8 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
         ></mwc-icon-button>
         ${e?this.renderLogo(e):fe}
       </div>
-      ${this.renderTitle()}
       <div class="app-bar-end" role="toolbar">${this.renderActionItems()}</div>
+      ${this.renderTitle()}
     </header>`}renderLogo({src:e,alt:t}){return D`<img
       id="logo"
       src=${e}
@@ -41871,7 +41871,8 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
     .app-bar {
       position: relative;
       container-type: inline-size;
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       flex: 0 0 auto;
       box-sizing: border-box;
@@ -41891,7 +41892,7 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
     .app-bar-start,
     .app-bar-end {
       box-sizing: border-box;
-      flex: 0 1 auto;
+      grid-row: 1;
       min-width: 0;
       display: flex;
       align-items: center;
@@ -41900,16 +41901,28 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
 
     .has-logo .app-bar-start,
     .app-bar-end {
-      max-width: calc(50% - 2rem);
+      max-width: calc(50cqw - 2rem);
+    }
+
+    .app-bar-start {
+      anchor-name: --app-bar-start;
+      grid-column: 1;
     }
 
     .app-bar-end {
-      flex-shrink: 0;
-      margin-inline-start: auto;
+      anchor-name: --app-bar-end;
+      grid-column: 3;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      min-width: min-content;
     }
 
-    .app-bar-start > mwc-icon-button,
-    .app-bar-end > mwc-icon-button {
+    .app-bar-end:has(> span) {
+      grid-template-columns: minmax(0, max-content);
+    }
+
+    .app-bar-start > mwc-icon-button {
       flex-shrink: 0;
     }
 
@@ -41925,10 +41938,15 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
       .app-bar-end > span {
         display: none;
       }
+
+      .app-bar-end:has(> span) {
+        grid-template-columns: none;
+      }
     }
 
     .app-bar-title {
-      flex: 1 1 auto;
+      grid-column: 2;
+      grid-row: 1;
       min-width: 0;
       padding: 8px 0;
       overflow: hidden;
@@ -41950,9 +41968,20 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
 
     .has-logo .app-bar-title {
       position: absolute;
+      position-anchor: --app-bar-start;
+      grid-column: 1 / -1;
       inset-inline: 0;
       width: 100%;
-      max-width: var(--app-bar-title-width, 0px);
+      max-width: 0;
+      max-width: max(
+        0px,
+        calc(
+          100% - 2 * max(
+              anchor-size(--app-bar-start width),
+              anchor-size(--app-bar-end width)
+            )
+        )
+      );
       margin-inline: auto;
       text-align: center;
     }
