@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCL xmlns="http://www.iec.ch/61850/2003/SCL" version="2007" revision="C" release="5">
+  <Header id="invalid2007C5"/>
+</SCL>

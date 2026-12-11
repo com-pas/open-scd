@@ -231,7 +231,7 @@ export function referencePath(element: Element): string {
   return path;
 }
 
-export type SclEdition = '2003' | '2007B' | '2007B4';
+export type SclEdition = '2003' | '2007B' | '2007B4' | '2007C5';
 export function getSclSchemaVersion(doc: Document): SclEdition {
   const scl: Element = doc.documentElement;
   const edition =

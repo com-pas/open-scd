@@ -42,7 +42,11 @@ export default class ValidateTemplates extends LitElement {
       this.doc.documentElement.getAttribute('release') ?? '',
     ];
 
-    if (!(version === '2007' && revision === 'B' && Number(release) > 3)) {
+    const canValidateTemplates =
+      version === '2007' &&
+      (revision > 'B' || (revision === 'B' && Number(release) >= 4));
+
+    if (!canValidateTemplates) {
       this.dispatchEvent(
         newIssueEvent({
           validatorId: this.pluginId,
