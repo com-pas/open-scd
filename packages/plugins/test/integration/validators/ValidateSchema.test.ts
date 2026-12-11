@@ -18,6 +18,8 @@ describe('ValidateSchema plugin', () => {
 
   let valid2007B4: XMLDocument;
   let invalid2007B: XMLDocument;
+  let valid2007C5: XMLDocument;
+  let invalid2007C5: XMLDocument;
 
   before(() => {
     clock = useFakeTimers(new Date(2026, 7, 7, 15, 6, 22));
@@ -82,6 +84,23 @@ describe('ValidateSchema plugin', () => {
         'valid2007B XML schema validation successful'
       );
     });
+
+    it('validates a 2007C5 document', async () => {
+      valid2007C5 = await fetch('/test/testfiles/valid2007C5.scd')
+        .then(response => response.text())
+        .then(str => new DOMParser().parseFromString(str, 'application/xml'));
+      element.doc = valid2007C5;
+      element.docName = 'valid2007C5';
+      parent.historyAddon.diagnoses.clear();
+
+      await element.validate();
+
+      const lastEntry = <LogEntry>parent.historyAddon.log.pop();
+      expect(lastEntry.kind).to.equal('info');
+      expect(lastEntry.title).to.contain(
+        'valid2007C5 XML schema validation successful'
+      );
+    });
   });
 
   describe('for invalid SCL files', () => {
@@ -122,6 +141,42 @@ describe('ValidateSchema plugin', () => {
       expect(lastLogEntry.title).to.contain(
         'invalid2007B XML schema validation failed'
       );
+    });
+  });
+
+  describe('for invalid 2007C5 SCL files', () => {
+    before(async () => {
+      invalid2007C5 = await fetch('/test/testfiles/invalid2007C5.scd')
+        .then(response => response.text())
+        .then(str => new DOMParser().parseFromString(str, 'application/xml'));
+      element.doc = invalid2007C5;
+      element.docName = 'invalid2007C5';
+    });
+
+    beforeEach(async () => {
+      parent.historyAddon.diagnoses.clear();
+      await parent.updateComplete;
+
+      await element.validate();
+      await parent.updateComplete;
+    });
+
+    it('reports the missing required Header UUID', () => {
+      const lastLogEntry = <LogEntry>parent.historyAddon.log.pop();
+      const issues = parent.historyAddon.diagnoses.get(
+        element.pluginId
+      ) as IssueDetail[];
+
+      expect(lastLogEntry.kind).to.equal('warning');
+      expect(lastLogEntry.title).to.contain(
+        'invalid2007C5 XML schema validation failed'
+      );
+      expect(
+        issues.some(
+          issue =>
+            issue.title === "The attribute 'uuid' is required but missing."
+        )
+      ).to.be.true;
     });
   });
 });
