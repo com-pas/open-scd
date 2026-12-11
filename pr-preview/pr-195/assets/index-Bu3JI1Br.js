@@ -41909,6 +41909,20 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
       grid-column: 1;
     }
 
+    /* Zero-width anchor on the header center. The title centers on it, then
+       shifts until it meets the logo or the actions. */
+    .has-logo::before {
+      content: '';
+      position: absolute;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      left: 50%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      anchor-name: --app-bar-center;
+    }
+
     .app-bar-end {
       anchor-name: --app-bar-end;
       grid-column: 3;
@@ -41968,22 +41982,19 @@ Please report this to https://github.com/markedjs/marked.`,e){let e=`<p>An error
 
     .has-logo .app-bar-title {
       position: absolute;
-      position-anchor: --app-bar-start;
+      position-anchor: --app-bar-center;
       grid-column: 1 / -1;
-      inset-inline: 0;
-      width: 100%;
+      left: anchor(--app-bar-start right);
+      right: anchor(--app-bar-end left);
+      width: max-content;
       max-width: 0;
-      max-width: max(
-        0px,
-        calc(
-          100% - 2 * max(
-              anchor-size(--app-bar-start width),
-              anchor-size(--app-bar-end width)
-            )
-        )
+      max-width: calc(
+        100% - anchor-size(--app-bar-start width) -
+          anchor-size(--app-bar-end width)
       );
-      margin-inline: auto;
-      text-align: center;
+      margin: 0;
+      justify-self: anchor-center;
+      text-align: start;
     }
 
     #logo {
