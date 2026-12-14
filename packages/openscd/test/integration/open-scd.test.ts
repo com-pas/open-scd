@@ -44,7 +44,7 @@ describe('open-scd', () => {
     expect(menu).property('open').to.be.false;
     const menuButton = <HTMLElement>(
       layoutAddon.shadowRoot!.querySelector(
-        'mwc-icon-button[slot="navigationIcon"]'
+        'mwc-icon-button[icon="menu"]'
       )
     );
     await menuButton.click();
