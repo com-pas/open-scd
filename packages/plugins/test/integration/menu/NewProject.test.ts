@@ -104,4 +104,32 @@ describe('NewProject loader', () => {
     expect(parent.doc?.querySelector('SCL')?.getAttribute('release')).to.be
       .null;
   });
+
+  it('creates an empty Edition 2.2 project on wizard primary button click', async () => {
+    element.run();
+    await parent.updateComplete;
+    await new Promise(resolve => setTimeout(resolve, 100)); // await animation
+    (<HTMLElement>(
+      parent.wizardUI.dialog!.querySelector('mwc-radio-list-item:nth-child(4)')
+    )).click();
+    await element.updateComplete;
+
+    (<HTMLElement>(
+      parent.wizardUI.shadowRoot!.querySelector(
+        'mwc-button[slot="primaryAction"]'
+      )
+    )).click();
+
+    const headerUuid = parent.doc
+      ?.querySelector('Header')
+      ?.getAttribute('uuid');
+    expect(parent.doc?.documentElement.getAttribute('version')).to.equal(
+      '2007'
+    );
+    expect(parent.doc?.documentElement.getAttribute('revision')).to.equal('C');
+    expect(parent.doc?.documentElement.getAttribute('release')).to.equal('5');
+    expect(headerUuid).to.match(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+    );
+  });
 });

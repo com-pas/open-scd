@@ -77,6 +77,9 @@ export default class NewProjectPlugin extends LitElement {
               <mwc-radio-list-item left selected value="2007B4"
                 >Edition 2.1 (2007B4)</mwc-radio-list-item
               >
+              <mwc-radio-list-item left value="2007C5"
+                >Edition 2.2 (2007C5)</mwc-radio-list-item
+              >
             </mwc-list>`,
         ],
       },
